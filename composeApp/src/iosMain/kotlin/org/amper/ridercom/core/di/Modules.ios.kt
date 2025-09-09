@@ -1,0 +1,13 @@
+package org.amper.ridercom.core.di
+
+import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.engine.darwin.Darwin
+import org.amper.ridercom.core.util.PermissionManager
+import org.koin.core.module.Module
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.module
+
+actual val platformModule: Module = module {
+    single<HttpClientEngine> { Darwin.create() }
+    singleOf(::PermissionManager)
+}
